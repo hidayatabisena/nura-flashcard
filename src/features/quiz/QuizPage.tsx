@@ -65,7 +65,7 @@ export function QuizPage() {
             <div className="flex-1 flex flex-col max-w-4xl w-full ml-0 lg:ml-24">
                 <Header lives={lives} maxLives={3} />
 
-                <div className="bg-white/40 backdrop-blur-sm rounded-[3rem] p-8 md:p-12 shadow-sm min-h-[600px] relative border border-white/60">
+                <div className="bg-white/40 backdrop-blur-sm rounded-[3rem] p-8 md:p-12 shadow-sm min-h-150 relative border border-white/60">
 
                     <ProgressBar
                         chapters={MOCK_CHAPTERS}
