@@ -23,11 +23,58 @@ export const Route = createRootRoute({
         name: 'description',
         content: 'Master any subject with Nura, the neuroscience-based flashcard app designed for optimal retention and learning efficiency.',
       },
+      {
+        name: 'keywords',
+        content: 'neuroscience, flashcards, learning, education, memory, retention, study aid',
+      },
+      // Open Graph
+      {
+        property: 'og:title',
+        content: 'Nura - Neuroscience Based Flashcards',
+      },
+      {
+        property: 'og:description',
+        content: 'Master any subject with Nura, the neuroscience-based flashcard app designed for optimal retention and learning efficiency.',
+      },
+      {
+        property: 'og:type',
+        content: 'website',
+      },
+      {
+        property: 'og:image',
+        content: 'https://res.cloudinary.com/moyadev/image/upload/v1765763475/NeuraLab/neura-programs_r32jjr.png',
+      },
+      {
+        property: 'og:site_name',
+        content: 'Nura',
+      },
+      // Twitter
+      {
+        name: 'twitter:card',
+        content: 'summary_large_image',
+      },
+      {
+        name: 'twitter:title',
+        content: 'Nura - Neuroscience Based Flashcards',
+      },
+      {
+        name: 'twitter:description',
+        content: 'Master any subject with Nura, the neuroscience-based flashcard app designed for optimal retention and learning efficiency.',
+      },
+      {
+        name: 'twitter:image',
+        content: 'https://res.cloudinary.com/moyadev/image/upload/v1765763475/NeuraLab/neura-programs_r32jjr.png',
+      },
     ],
     links: [
       {
         rel: 'stylesheet',
         href: appCss,
+      },
+      {
+        rel: 'icon',
+        type: 'image/svg+xml',
+        href: '/favicon.svg',
       },
     ],
   }),
