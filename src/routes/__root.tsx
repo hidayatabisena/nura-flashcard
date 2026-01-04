@@ -17,7 +17,11 @@ export const Route = createRootRoute({
         content: 'width=device-width, initial-scale=1',
       },
       {
-        title: 'TanStack Start Starter',
+        title: 'Nura - Neuroscience Based Flashcards',
+      },
+      {
+        name: 'description',
+        content: 'Master any subject with Nura, the neuroscience-based flashcard app designed for optimal retention and learning efficiency.',
       },
     ],
     links: [

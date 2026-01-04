@@ -5,19 +5,20 @@ import { ProgressBar } from "./components/ProgressBar";
 import { AnswerCard } from "./components/AnswerCard";
 import { NextButton } from "./components/NextButton";
 import { FeedbackCard } from "./components/FeedbackCard";
-import { MOCK_CHAPTERS, MOCK_QUESTIONS } from "./data/mockData";
 import { AnimatePresence, motion } from "framer-motion";
+import { getRouteApi } from "@tanstack/react-router";
+
+const routeApi = getRouteApi('/');
 
 export function QuizPage() {
+    const { chapters, questions } = routeApi.useLoaderData();
     const [currentQuestionIdx, setCurrentQuestionIdx] = useState(0);
     const [selectedAnswerId, setSelectedAnswerId] = useState<string | null>(null);
     const [status, setStatus] = useState<'idle' | 'submitted'>('idle');
-    const [lives, setLives] = useState(2); // Example state
+    const [lives, setLives] = useState(2); 
     const [results, setResults] = useState<('correct' | 'incorrect' | null)[]>(new Array(4).fill(null));
 
-    const questions = MOCK_QUESTIONS;
-    const currentQuestion = questions[0]; // For now only 1 mock question
-    // In real app, use currentQuestionIdx
+    const currentQuestion = questions[currentQuestionIdx] || questions[0];
 
     const handleSelect = (id: string) => {
         if (status === 'submitted') return;
@@ -26,8 +27,6 @@ export function QuizPage() {
 
     const handleCheck = () => {
         if (!selectedAnswerId) return;
-
-        // Validate
         const answer = currentQuestion.answers.find(a => a.id === selectedAnswerId);
         const isCorrect = answer?.isCorrect ?? false;
 
@@ -43,13 +42,11 @@ export function QuizPage() {
     };
 
     const handleNext = () => {
-        // Move to next (reset mock for demo purposes or strictly follow list)
         setStatus('idle');
         setSelectedAnswerId(null);
         if (currentQuestionIdx < 3) {
             setCurrentQuestionIdx(prev => prev + 1);
         }
-        // In strict demo, maybe just reset to show flow again
     };
 
     const isCurrentCorrect = status === 'submitted' && currentQuestion.answers.find(a => a.id === selectedAnswerId)?.isCorrect;
@@ -68,7 +65,7 @@ export function QuizPage() {
                 <div className="bg-white/40 backdrop-blur-sm rounded-[3rem] p-8 md:p-12 shadow-sm min-h-150 relative border border-white/60">
 
                     <ProgressBar
-                        chapters={MOCK_CHAPTERS}
+                        chapters={chapters}
                         currentQuestionIndex={currentQuestionIdx}
                         totalQuestions={4}
                         questionResults={results}
@@ -109,7 +106,7 @@ export function QuizPage() {
                 </div>
             </div>
 
-            {/* Feedback Card - Positioned absolute bottom right of the main area or fixed */}
+            {/* Feedback Card */}
             <AnimatePresence>
                 {status === 'submitted' && isCurrentCorrect && (
                     <div className="fixed bottom-10 right-10 z-30">
