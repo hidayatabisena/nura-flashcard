@@ -58,7 +58,7 @@ export function QuizPage() {
         <div className="min-h-screen bg-gray-50 flex flex-col md:flex-row p-6 gap-6 justify-center max-w-7xl mx-auto font-sans relative">
             {/* Sidebar */}
             <div className="fixed left-6 top-1/2 -translate-y-1/2 z-20 hidden lg:block">
-                <Sidebar activeTab="lessons" />
+                <Sidebar />
             </div>
 
             {/* Main Content */}
