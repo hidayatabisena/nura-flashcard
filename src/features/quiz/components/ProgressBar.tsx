@@ -13,7 +13,6 @@ export function ProgressBar({ chapters, currentQuestionIndex, totalQuestions, qu
         <div className="flex flex-col w-full px-8 mb-12">
             {/* Chapter Pills */}
             <div className="flex justify-between items-center mb-6 relative">
-                {/* Background Line for Chapters? Optional, maybe just pills spaced out */}
                 {chapters.map((chapter) => (
                     <div
                         key={chapter.id}
@@ -35,10 +34,6 @@ export function ProgressBar({ chapters, currentQuestionIndex, totalQuestions, qu
                 {/* Background Line */}
                 <div className="absolute left-0 right-0 h-0.5 bg-gray-100 top-1/2 -translate-y-1/2 -z-10" />
 
-                {/* Dynamic Colored Line segments would be complex, let's rely on nodes covering the line or use segments */}
-                {/* Actually, prompt says "horizontal progress line connects ... with sections colored green/red" */}
-                {/* Let's try to make segments between nodes. */}
-
                 {Array.from({ length: totalQuestions }).map((_, index) => {
                     const result = questionResults[index];
                     const isCurrent = index === currentQuestionIndex;
@@ -46,13 +41,10 @@ export function ProgressBar({ chapters, currentQuestionIndex, totalQuestions, qu
 
                     return (
                         <div key={index} className="flex-1 flex items-center relative">
-                            {/* Line Segment to the Next Node (if not last) */}
                             {index < totalQuestions - 1 && (
                                 <div className={cn(
                                     "absolute left-[50%] right-[-50%] h-0.5 top-1/2 -translate-y-1/2 -z-10",
-                                    // Logic for line color: if current node is done, line is colored? 
-                                    // Usually line represents completed path.
-                                    isPast ? (questionResults[index + 1] !== null ? "bg-gray-200" : "bg-gray-100") : "bg-gray-100" // Simplified
+                                    isPast ? (questionResults[index + 1] !== null ? "bg-gray-200" : "bg-gray-100") : "bg-gray-100"
                                 )} />
                             )}
 

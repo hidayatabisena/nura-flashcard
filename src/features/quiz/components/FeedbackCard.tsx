@@ -1,7 +1,4 @@
-import { Check, ArrowRight } from "lucide-react"; // Using BookOpen as "Key learning factor" icon based on text, or maybe Key? Prompt says "Key learning factor bold...".
-// Prompt: "Context with paper icon... Feedback box... Green checkmark icon."
-// Note: Prompt description says "Small... light green feedback box... with green checkmark icon. Below: Key learning factor bold... Did you know? section".
-
+import { Check, ArrowRight } from "lucide-react";
 import { cn } from "../../../lib/utils";
 import { Question } from "../types";
 import { useState } from "react";

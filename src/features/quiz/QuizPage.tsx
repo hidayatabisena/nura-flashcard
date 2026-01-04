@@ -15,7 +15,7 @@ export function QuizPage() {
     const [currentQuestionIdx, setCurrentQuestionIdx] = useState(0);
     const [selectedAnswerId, setSelectedAnswerId] = useState<string | null>(null);
     const [status, setStatus] = useState<'idle' | 'submitted'>('idle');
-    const [lives, setLives] = useState(2); 
+    const [lives, setLives] = useState(2);
     const [results, setResults] = useState<('correct' | 'incorrect' | null)[]>(new Array(4).fill(null));
 
     const currentQuestion = questions[currentQuestionIdx] || questions[0];
